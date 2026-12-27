@@ -1,0 +1,548 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#fbfbfb"
+  lang="en-us"
+  dir="ltr"
+><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Modern Real-Time OLAP Systems: ClickHouse is Winning - Yiwei Shi</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="A comparison of ClickHouse, StarRocks, Apache Druid, and Apache Pinot — the four engines defining real-time analytics in 2026.
+Why Real-Time OLAP Matters Now
+The old split was clean: OLTP for operations, batch warehouses for BI. Data freshness measured in hours was fine, because the workloads were retrospective.
+That model has broken. User-facing analytics, fraud detection, ad bidding, and RAG-style AI applications all need sub-second queries over billions of rows, with data that&rsquo;s seconds old. Real-time OLAP databases close the gap between streaming ingestion (Kafka, Flink) and interactive analytical queries." />
+  <meta name="author" content="Yiwei Shi" /><link rel="preload stylesheet" as="style" href="../../main.min.e86ae67e01e2d2055106abf72be7357c950191060e5f159f24e2790fd8237e8c.css" integrity="sha256-6GrmfgHi0gVRBqv3K&#43;c1fJUBkQYOXxWfJOJ5D9gjfow=" />
+
+  
+  <link rel="preload" as="image" href="../../theme.png" />
+
+  
+
+  <link rel="preload" as="image" href="../../twitter.svg" /><link rel="preload" as="image" href="../../github.svg" /><link rel="preload" as="image" href="../../linkedin.svg" />
+
+  <script
+    defer
+    src="../../highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="../../favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="../../apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.161.1">
+  <meta itemprop="name" content="Modern Real-Time OLAP Systems: ClickHouse is Winning">
+  <meta itemprop="description" content="A comparison of ClickHouse, StarRocks, Apache Druid, and Apache Pinot — the four engines defining real-time analytics in 2026.
+Why Real-Time OLAP Matters Now The old split was clean: OLTP for operations, batch warehouses for BI. Data freshness measured in hours was fine, because the workloads were retrospective.
+That model has broken. User-facing analytics, fraud detection, ad bidding, and RAG-style AI applications all need sub-second queries over billions of rows, with data that’s seconds old. Real-time OLAP databases close the gap between streaming ingestion (Kafka, Flink) and interactive analytical queries.">
+  <meta itemprop="datePublished" content="2026-05-11T22:52:17-04:00">
+  <meta itemprop="dateModified" content="2026-05-11T22:52:17-04:00">
+  <meta itemprop="wordCount" content="1875">
+  <meta itemprop="keywords" content="Database,Distributed Systems"><meta property="og:url" content="/posts/20260511-readtime-olap/">
+  <meta property="og:site_name" content="Yiwei Shi">
+  <meta property="og:title" content="Modern Real-Time OLAP Systems: ClickHouse is Winning">
+  <meta property="og:description" content="A comparison of ClickHouse, StarRocks, Apache Druid, and Apache Pinot — the four engines defining real-time analytics in 2026.
+Why Real-Time OLAP Matters Now The old split was clean: OLTP for operations, batch warehouses for BI. Data freshness measured in hours was fine, because the workloads were retrospective.
+That model has broken. User-facing analytics, fraud detection, ad bidding, and RAG-style AI applications all need sub-second queries over billions of rows, with data that’s seconds old. Real-time OLAP databases close the gap between streaming ingestion (Kafka, Flink) and interactive analytical queries.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-11T22:52:17-04:00">
+    <meta property="article:modified_time" content="2026-05-11T22:52:17-04:00">
+    <meta property="article:tag" content="Database">
+    <meta property="article:tag" content="Distributed Systems">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Modern Real-Time OLAP Systems: ClickHouse is Winning">
+  <meta name="twitter:description" content="A comparison of ClickHouse, StarRocks, Apache Druid, and Apache Pinot — the four engines defining real-time analytics in 2026.
+Why Real-Time OLAP Matters Now The old split was clean: OLTP for operations, batch warehouses for BI. Data freshness measured in hours was fine, because the workloads were retrospective.
+That model has broken. User-facing analytics, fraud detection, ad bidding, and RAG-style AI applications all need sub-second queries over billions of rows, with data that’s seconds old. Real-time OLAP databases close the gap between streaming ingestion (Kafka, Flink) and interactive analytical queries.">
+
+  <link rel="canonical" href="../../posts/20260511-readtime-olap/" />
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="../../"
+      >Yiwei Shi</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#fbfbfb'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
+    >
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./twitter.svg)"
+        href="https://twitter.com/coolworkout"
+        target="_blank"
+        rel="me"
+      >twitter</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./github.svg)"
+        href="https://github.com/sssyyw"
+        target="_blank"
+        rel="me"
+      >github</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./linkedin.svg)"
+        href="https://linkedin.com/in/yiweishi"
+        target="_blank"
+        rel="me"
+      >linkedin</a>
+    </nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Modern Real-Time OLAP Systems: ClickHouse is Winning</h1><div class="text-xs antialiased opacity-60"><time>May 11, 2026</time></div></header>
+
+  <section><p>A comparison of ClickHouse, StarRocks, Apache Druid, and Apache Pinot — the four engines defining real-time analytics in 2026.</p>
+<h2 id="why-real-time-olap-matters-now">Why Real-Time OLAP Matters Now</h2>
+<p>The old split was clean: OLTP for operations, batch warehouses for BI. Data freshness measured in hours was fine, because the workloads were retrospective.</p>
+<p>That model has broken. User-facing analytics, fraud detection, ad bidding, and RAG-style AI applications all need sub-second queries over billions of rows, with data that&rsquo;s seconds old. Real-time OLAP databases close the gap between streaming ingestion (Kafka, Flink) and interactive analytical queries.</p>
+<p>Four open-source engines lead the space:</p>
+<ul>
+<li><strong>ClickHouse</strong> — vectorized scans, append-heavy workloads</li>
+<li><strong>StarRocks</strong> — MPP joins, mutability, lakehouse federation</li>
+<li><strong>Apache Druid</strong> — time-series segments, bitmap indexes</li>
+<li><strong>Apache Pinot</strong> — extreme-concurrency point lookups</li>
+</ul>
+<p>They&rsquo;re all columnar, distributed, and fast — but they diverge sharply on architecture, mutability, joins, and operational cost.</p>
+<h2 id="architecture">Architecture</h2>
+<h3 id="clickhouse-shared-nothing-vectorized-c">ClickHouse: shared-nothing, vectorized C++</h3>
+<p>Built at Yandex for web analytics, ClickHouse is a monolithic, shared-nothing columnar engine written in C++. Each node stores data locally and executes queries against it.</p>
+<p>The defining design choice is hardware-level optimization. Queries process columnar data in blocks, leveraging SIMD instructions to scan billions of rows per second per node. Data lives in the <strong>MergeTree</strong> family of engines: aggressive compression, async background merges, no read locks. Replication uses ZooKeeper or the lightweight ClickHouse Keeper. ClickHouse Cloud adds a decoupled compute-storage model.</p>
+<h3 id="starrocks-mpp-with-decoupled-storage">StarRocks: MPP with decoupled storage</h3>
+<p>StarRocks descends from Apache Doris but is ~90% rewritten. The architecture is unusually clean: two daemon types.</p>
+<ul>
+<li><strong>Frontend (FE)</strong> — metadata, SQL parsing, query planning, client connections</li>
+<li><strong>Backend (BE)</strong> — data storage and query execution</li>
+</ul>
+<p>It runs in two modes: <strong>shared-nothing</strong> (BEs with local NVMe for maximum I/O) or <strong>shared-data</strong> (S3-compatible object storage with stateless Compute Nodes for cloud-native elasticity). The dual model lets compute and storage scale independently.</p>
+<h3 id="apache-druid-decoupled-complex">Apache Druid: decoupled, complex</h3>
+<p>Druid was built at Metamarkets for programmatic ad analytics. It separates ingestion, storage, and query — which sounds great until you count the moving parts. A production cluster requires <strong>six node types</strong>: Coordinator, Overlord, Broker, Historical, MiddleManager, Router. Plus deep storage (S3/HDFS) and ZooKeeper.</p>
+<p>Data is ingested into immutable, bitmap-indexed <strong>segments</strong>, pushed to deep storage, and pulled onto Historical nodes. Workload isolation is excellent. Operational burden is severe.</p>
+<h3 id="apache-pinot-scatter-gather-for-user-facing-analytics">Apache Pinot: scatter-gather for user-facing analytics</h3>
+<p>Pinot was built at LinkedIn to power &ldquo;Who viewed your profile&rdquo; — millions of users hitting analytical queries under 100ms. Architecture-wise it resembles Druid: Controllers, Brokers, Servers, Minions, with Helix and ZooKeeper coordinating cluster state.</p>
+<p>Where ClickHouse brute-forces scans, Pinot leans entirely on pre-computation and layered indexes. It&rsquo;s optimized for predictable latency at extreme concurrency, at the cost of ad-hoc flexibility.</p>
+<h2 id="storage-and-mutability">Storage and Mutability</h2>
+<h3 id="clickhouse-append-first">ClickHouse: append-first</h3>
+<p>Data lands in compressed parts sorted by primary key. Background threads merge parts into larger segments. Columnar layout enables LZ4/Zstandard compression with 10x+ ratios — meaning less disk I/O and lower cloud storage costs.</p>
+<p>Mutations are an afterthought. <code>ALTER TABLE ... UPDATE/DELETE</code> and <code>ReplacingMergeTree</code> write new versions to new parts; old rows linger until background merges purge them. Queries often need <code>FINAL</code> to deduplicate on the fly, which tanks latency under heavy CDC. Recent lightweight deletes and patch parts help, but the engine is fundamentally append-optimized.</p>
+<p>Schema evolution, on the other hand, is excellent — <code>ALTER TABLE</code> is instant, no data rewrite required.</p>
+<h3 id="starrocks-real-mutability">StarRocks: real mutability</h3>
+<p>StarRocks offers four table types: Duplicate Key (append-only), Aggregate (pre-aggregation), Unique Key, and <strong>Primary Key</strong>. The Primary Key table is the differentiator.</p>
+<p>When a row is upserted, StarRocks loads the tablet&rsquo;s primary key index into memory, evaluates the unique constraint at write time, and marks superseded rows as deleted immediately. Reads see only the latest authoritative row — no deduplication pass, no <code>FINAL</code> keyword, predictable latency.</p>
+<p>This makes StarRocks the natural target for live CDC from PostgreSQL or MySQL. Online schema changes work without halting ingestion.</p>
+<h3 id="druid-and-pinot-the-immutability-penalty">Druid and Pinot: the immutability penalty</h3>
+<p>Both rely on immutable segments. Any update — fixing pipeline errors, GDPR deletes, dimension changes — requires reingesting and reindexing segments, often via external Spark jobs.</p>
+<p>Pinot has bolted on upsert support for real-time Kafka tables, but it&rsquo;s specialized and brittle. Schema evolution is rough: adding a column with a default value often requires a rolling restart of the server cluster to reload segments — a non-starter for the user-facing SLAs Pinot is supposed to serve.</p>
+<h2 id="query-execution-and-joins">Query Execution and Joins</h2>
+<p>Joins are the cleanest dividing line between these engines.</p>
+<h3 id="starrocks-real-distributed-joins">StarRocks: real distributed joins</h3>
+<p>StarRocks ships a mature <strong>Cost-Based Optimizer</strong> built on the Cascades/ORCA framework. It analyzes table statistics, cardinality, and distribution to pick join orders and algorithms.</p>
+<p>The killer feature is <strong>Colocate Joins</strong>: fact and dimension tables that share a distribution key get joined locally on each backend, with zero network shuffle. When colocation isn&rsquo;t possible, StarRocks falls back to Broadcast Joins (small dimensions) or Shuffle Joins (large fact tables). Star and snowflake schemas work without compromise.</p>
+<h3 id="clickhouse-the-denormalization-tax">ClickHouse: the denormalization tax</h3>
+<p>ClickHouse uses a rule-based planner. Multi-table joins with varied cardinalities hit catastrophic plans, network thrash, and OOMs.</p>
+<p>The workaround: denormalize upstream. Engineers build wide flat tables via stateful Flink jobs before ingesting. This duplicates dimensions across billions of rows, inflates storage, and freezes the schema — if a stakeholder wants a new dimension, the whole Flink pipeline gets rebuilt. Parallel Hash and Grace Hash joins have improved things, but the optimizer is still well behind StarRocks.</p>
+<h3 id="druid-and-pinot-limited-joins">Druid and Pinot: limited joins</h3>
+<p>Both target flat event streams. Joins are restricted to broadcast/lookup against small dimensions. Pinot has no CBO. Distributed shuffle joins across large fact tables aren&rsquo;t viable in either. For normalized reporting schemas, both are structurally unsuitable.</p>
+<h2 id="indexing">Indexing</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Engine</th>
+          <th>Strategy</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>ClickHouse</td>
+          <td>Sparse primary index (one entry per ~8,192 rows) + SIMD brute-force scan</td>
+      </tr>
+      <tr>
+          <td>Pinot</td>
+          <td>Forward, inverted, sorted, range, bloom, JSON, geospatial, text, <strong>Star-Tree</strong></td>
+      </tr>
+      <tr>
+          <td>Druid</td>
+          <td>Dictionary + bitmap inverted indexes for fast boolean filtering</td>
+      </tr>
+      <tr>
+          <td>StarRocks</td>
+          <td>Sorted keys, bloom filters, bitmap, n-gram bloom, ZoneMap</td>
+      </tr>
+  </tbody>
+</table>
+<p>ClickHouse minimizes indexing — fewer index files, better compression, faster scans. Pinot maximizes it: its proprietary <strong>Star-Tree</strong> index pre-aggregates only up to a configurable threshold, balancing latency and storage bloat. Druid&rsquo;s bitmap indexes shine for high-cardinality time-series filtering but make ingestion notoriously slow.</p>
+<h2 id="performance">Performance</h2>
+<h3 id="bulk-load-and-storage">Bulk Load and Storage</h3>
+<p>ClickBench on 100 GB (c6a.4xlarge, identical hardware):</p>
+<table>
+  <thead>
+      <tr>
+          <th>Metric</th>
+          <th>ClickHouse</th>
+          <th>StarRocks</th>
+          <th>Druid</th>
+          <th>Pinot</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Load time</td>
+          <td><strong>269s</strong></td>
+          <td>~400s</td>
+          <td>19,620s (~5.5h)</td>
+          <td>Failed to fully load</td>
+      </tr>
+      <tr>
+          <td>Disk footprint</td>
+          <td><strong>14.26 GiB</strong></td>
+          <td>~18 GiB</td>
+          <td>42.09 GiB</td>
+          <td>N/A</td>
+      </tr>
+      <tr>
+          <td>Compression ratio</td>
+          <td>~7x</td>
+          <td>~5–6x</td>
+          <td>~2.4x</td>
+          <td>~3x</td>
+      </tr>
+  </tbody>
+</table>
+<p>ClickHouse wins ingestion and compression decisively. Druid is 3x larger and roughly 70x slower to load due to segment building, dictionary encoding, and bitmap construction. Pinot&rsquo;s general-purpose benchmark instability reflects its specialized tuning requirements.</p>
+<h3 id="streaming-ingestion-throughput">Streaming Ingestion Throughput</h3>
+<p>Per-node sustained ingestion under typical Kafka pipelines:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Engine</th>
+          <th>Per-node throughput</th>
+          <th>Ingestion-to-query lag</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>ClickHouse</td>
+          <td>500K–2M rows/sec (Buffer/Async inserts)</td>
+          <td>1–10s</td>
+      </tr>
+      <tr>
+          <td>StarRocks</td>
+          <td>100K–1M rows/sec (Stream Load, Primary Key 50–200K)</td>
+          <td>1–5s</td>
+      </tr>
+      <tr>
+          <td>Druid</td>
+          <td>10K–100K events/sec per ingestion task</td>
+          <td>30s–2min (segment handoff)</td>
+      </tr>
+      <tr>
+          <td>Pinot</td>
+          <td>100K–500K events/sec per server</td>
+          <td>1–10s (real-time tables)</td>
+      </tr>
+  </tbody>
+</table>
+<p>Druid&rsquo;s segment handoff is the slowest path to query visibility; for sub-minute freshness, ClickHouse and StarRocks are the safer picks.</p>
+<h3 id="query-latency-by-workload">Query Latency by Workload</h3>
+<p>Latency targets vary sharply by query shape. Approximate p50 / p99 on a properly sized cluster:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Workload</th>
+          <th>ClickHouse</th>
+          <th>StarRocks</th>
+          <th>Druid</th>
+          <th>Pinot</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Single-table aggregation</td>
+          <td>50ms / 500ms</td>
+          <td>80ms / 600ms</td>
+          <td>200ms / 2s</td>
+          <td>100ms / 1s</td>
+      </tr>
+      <tr>
+          <td>Star schema join (3–5 tables)</td>
+          <td>1–5s / OOM risk</td>
+          <td><strong>150ms / 1s</strong></td>
+          <td>Not viable</td>
+          <td>Not viable</td>
+      </tr>
+      <tr>
+          <td>Time-series filter + group-by</td>
+          <td>100ms / 800ms</td>
+          <td>150ms / 1s</td>
+          <td><strong>80ms / 500ms</strong></td>
+          <td>50ms / 400ms</td>
+      </tr>
+      <tr>
+          <td>Point lookup (indexed)</td>
+          <td>200ms / 1s</td>
+          <td>100ms / 500ms</td>
+          <td>150ms / 800ms</td>
+          <td><strong>5ms / 50ms</strong></td>
+      </tr>
+      <tr>
+          <td>Ad-hoc TPC-H query</td>
+          <td>5s+</td>
+          <td><strong>1s</strong></td>
+          <td>Fails</td>
+          <td>Fails</td>
+      </tr>
+  </tbody>
+</table>
+<p>Standardized benchmark winners:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Benchmark</th>
+          <th>Winner</th>
+          <th>Runner-up</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>ClickBench (flat, aggregations)</td>
+          <td>ClickHouse</td>
+          <td>StarRocks (close)</td>
+      </tr>
+      <tr>
+          <td>SSB (star schema, joins)</td>
+          <td>StarRocks (1.87x faster than CH)</td>
+          <td>ClickHouse</td>
+      </tr>
+      <tr>
+          <td>TPC-H (complex joins)</td>
+          <td>StarRocks (3–5x faster than CH)</td>
+          <td>ClickHouse</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="concurrency-and-sla-profiles">Concurrency and SLA Profiles</h3>
+<p>Latency is meaningless without knowing how many concurrent queries each engine can hold to that latency. The four engines target very different SLAs:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Engine</th>
+          <th>Target QPS per cluster</th>
+          <th>p99 SLA</th>
+          <th>Typical use</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>ClickHouse</td>
+          <td>100–1,000</td>
+          <td>100ms–2s</td>
+          <td>Internal BI, observability, ad-hoc exploration</td>
+      </tr>
+      <tr>
+          <td>StarRocks</td>
+          <td>1,000–10,000</td>
+          <td>100ms–500ms</td>
+          <td>Mixed workload: BI + customer-facing dashboards</td>
+      </tr>
+      <tr>
+          <td>Druid</td>
+          <td>100–1,000</td>
+          <td>200ms–1s</td>
+          <td>Operational dashboards, time-series slice-and-dice</td>
+      </tr>
+      <tr>
+          <td>Pinot</td>
+          <td><strong>10,000–100,000+</strong></td>
+          <td><strong>10–100ms</strong></td>
+          <td>User-facing analytics at consumer scale</td>
+      </tr>
+  </tbody>
+</table>
+<p>Pinot is the only engine designed from day one for tens of thousands of concurrent queries with tight tail latency — LinkedIn runs it at &gt;250K QPS for &ldquo;Who viewed your profile.&rdquo; ClickHouse and Druid degrade noticeably above ~1K concurrent users without aggressive caching layers. StarRocks sits comfortably in the middle and can serve customer-facing workloads if the query patterns aren&rsquo;t extreme.</p>
+<h3 id="what-breaks-each-engine">What Breaks Each Engine</h3>
+<ul>
+<li><strong>ClickHouse</strong>: heavy CDC (mutations trigger <code>FINAL</code> deduplication), complex joins (RBO picks bad plans → OOM), &gt;1K concurrent users.</li>
+<li><strong>StarRocks</strong>: very high cardinality Primary Key tables (memory pressure on PK index), &gt;10K QPS without careful tuning.</li>
+<li><strong>Druid</strong>: any join beyond broadcast, mutable data, ingestion freshness below ~30s.</li>
+<li><strong>Pinot</strong>: ad-hoc queries that bypass the Star-Tree, multi-table relationships, schema changes under live traffic.</li>
+</ul>
+<h2 id="streaming-and-lakehouse-federation">Streaming and Lakehouse Federation</h2>
+<p>Kafka integration is table stakes for all four. The interesting divergence is upstream complexity and data lake support.</p>
+<p><strong>StarRocks</strong> is the strongest federation engine. It queries Iceberg, Hudi, and Delta directly on object storage via its CBO, hitting performance close to native SSD queries at ~5% of the storage cost. Native joins mean less Flink preprocessing.</p>
+<p><strong>ClickHouse</strong> offers external table integrations, but data lake federation is shallow — performance generally requires ingesting into native MergeTree tables.</p>
+<p><strong>Druid and Pinot</strong> can&rsquo;t perform ad-hoc queries against open table formats. Both need separate batch pipelines to load data into proprietary segments.</p>
+<h2 id="ecosystem-2026">Ecosystem (2026)</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Engine</th>
+          <th>Stars</th>
+          <th>Governance</th>
+          <th>Position</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>ClickHouse</td>
+          <td>46,700+</td>
+          <td>ClickHouse Inc.</td>
+          <td>Market leader, ~1,300 commits/week</td>
+      </tr>
+      <tr>
+          <td>Apache Druid</td>
+          <td>12,700+</td>
+          <td>Apache</td>
+          <td>Mature, slowing adoption</td>
+      </tr>
+      <tr>
+          <td>StarRocks</td>
+          <td>11,500+</td>
+          <td>Linux Foundation</td>
+          <td>Explosive growth, 500+ contributors</td>
+      </tr>
+      <tr>
+          <td>Apache Pinot</td>
+          <td>6,100+</td>
+          <td>Apache (StarTree commercial)</td>
+          <td>Niche, elite engineering shops</td>
+      </tr>
+  </tbody>
+</table>
+<p>ClickHouse owns the broad market — Cloudflare, eBay, and Lyft run it at petabyte scale, many having migrated off Druid for 90% infrastructure reduction. StarRocks is gaining fast at ClickHouse&rsquo;s expense, particularly in shops that need joins and mutability. Druid has visible momentum loss as teams tire of its operational footprint. Pinot stays niche, serving LinkedIn, Uber, and Stripe where its concurrency profile justifies the complexity.</p>
+<h2 id="choosing-an-engine">Choosing an Engine</h2>
+<p>There&rsquo;s no &ldquo;best&rdquo; — only fit. The decision turns on four questions:</p>
+<p><strong>Pick ClickHouse if:</strong> your data is append-only event streams (logs, telemetry, web analytics), queries are mostly single-table aggregations, and you can flatten upstream. You&rsquo;ll get the smallest storage footprint and the fastest scans on the market.</p>
+<p><strong>Pick StarRocks if:</strong> you need real upserts from CDC, run star/snowflake schemas with complex joins, or want to query an Iceberg lakehouse directly. It&rsquo;s the closest thing to a real-time data warehouse.</p>
+<p><strong>Pick Druid if:</strong> you&rsquo;re doing high-cardinality time-series dashboarding (ad-tech, network monitoring) and can afford the operational overhead. Bitmap indexes still win for slice-and-dice.</p>
+<p><strong>Pick Pinot if:</strong> you&rsquo;re serving user-facing analytics to millions of concurrent users with predictable query patterns, and the Star-Tree fits your aggregation shape. Accept the join limitations and operational complexity as the cost of admission.</p>
+<p>The biggest practical shift in 2026 is that StarRocks has eroded ClickHouse&rsquo;s &ldquo;single best default&rdquo; status. If your workload has any meaningful join or mutability requirement, StarRocks is now the safer bet — and ClickHouse should be reserved for the pure scan-heavy workloads where it&rsquo;s still untouchable.</p>
+</section>
+
+  <footer class="mt-12 flex flex-wrap"><a
+      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
+      href="../../tags/database"
+      >database</a
+    ><a
+      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
+      href="../../tags/distributed-systems"
+      >distributed systems</a
+    ></footer><nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="../../posts/20260512-modern-sequence-modelling/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="../../posts/20260510-python/"
+      ><span>Python Review 2026: 21 Essential Examples</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="../../">Yiwei Shi</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>

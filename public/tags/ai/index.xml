@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI on Yiwei Shi</title>
+    <link>/tags/ai/</link>
+    <description>Recent content in AI on Yiwei Shi</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 08 May 2026 11:58:50 -0400</lastBuildDate>
+    <atom:link href="/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The AI Memory Supercycle: Who Actually Earns the GPU Dollar</title>
+      <link>/posts/20260508-memory/</link>
+      <pubDate>Fri, 08 May 2026 11:58:50 -0400</pubDate>
+      <guid>/posts/20260508-memory/</guid>
+      <description>&lt;p&gt;&lt;em&gt;A deep dive into the memory shortage, the Nvidia value chain, and where the profits are flowing&lt;/em&gt;&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;the-setup-something-strange-is-happening-in-memory&#34;&gt;The Setup: Something Strange Is Happening in Memory&lt;/h2&gt;&#xA;&lt;p&gt;If you only watch Nvidia, you are missing the most interesting story in semiconductors right now.&lt;/p&gt;&#xA;&lt;p&gt;In Q1 2026, SK Hynix posted an operating margin of 72%. That number is not a typo. It exceeded both Nvidia and TSMC in the same quarter. For a company that makes commodity DRAM, this is the kind of margin associated with luxury handbags, not memory chips. Industry veterans say profitability like this has not been seen since Microsoft launched Windows 95 in 1995.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>What Is FDE ?</title>
+      <link>/posts/20260507-what-is-fde/</link>
+      <pubDate>Thu, 07 May 2026 11:36:30 -0400</pubDate>
+      <guid>/posts/20260507-what-is-fde/</guid>
+      <description>&lt;p&gt;FDE stands for Forward Deployed Engineer, a role first systematized by Palantir. While a traditional product engineer builds a single feature to serve many customers, an FDE provides the diverse range of capabilities required by a single customer.&lt;/p&gt;&#xA;&lt;p&gt;The distinction can be illustrated by a specific scenario: a pre-sales engineer’s job ends when the customer says, &amp;ldquo;This looks like it should work,&amp;rdquo; whereas an FDE’s job begins when the customer says, &amp;ldquo;Then let’s get it running.&amp;rdquo; If your code is live in a customer&amp;rsquo;s production environment and you’re the one handling on-call issues at midnight, you are an FDE.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

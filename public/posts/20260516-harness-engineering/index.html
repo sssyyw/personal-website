@@ -1,0 +1,306 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#fbfbfb"
+  lang="en-us"
+  dir="ltr"
+><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>What is Harness Engineering ? - Yiwei Shi</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="TL;DR
+Beginning in Q1 2026, OpenAI, Cursor, LangChain, and Anthropic all brought up the concept of harness engineering. What is it? OpenAI&rsquo;s harness engineering addresses the interaction dimension: how a human can steer large amounts of agent work with minimal intervention, corresponding to span of control and delegation in management theory. Cursor&rsquo;s self-driving codebases address the spatial dimension: how hundreds of agents running in parallel can avoid stepping on each other, corresponding to cross-team coordination. Anthropic&rsquo;s harness design for long-running apps addresses the temporal dimension: how a single agent running continuously for hours can avoid drifting off course, corresponding to milestone management in long-cycle projects." />
+  <meta name="author" content="Yiwei Shi" /><link rel="preload stylesheet" as="style" href="../../main.min.e86ae67e01e2d2055106abf72be7357c950191060e5f159f24e2790fd8237e8c.css" integrity="sha256-6GrmfgHi0gVRBqv3K&#43;c1fJUBkQYOXxWfJOJ5D9gjfow=" />
+
+  
+  <link rel="preload" as="image" href="../../theme.png" />
+
+  
+
+  <link rel="preload" as="image" href="../../twitter.svg" /><link rel="preload" as="image" href="../../github.svg" /><link rel="preload" as="image" href="../../linkedin.svg" />
+
+  <script
+    defer
+    src="../../highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="../../favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="../../apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.161.1">
+  <meta itemprop="name" content="What is Harness Engineering ?">
+  <meta itemprop="description" content="TL;DR Beginning in Q1 2026, OpenAI, Cursor, LangChain, and Anthropic all brought up the concept of harness engineering. What is it? OpenAI’s harness engineering addresses the interaction dimension: how a human can steer large amounts of agent work with minimal intervention, corresponding to span of control and delegation in management theory. Cursor’s self-driving codebases address the spatial dimension: how hundreds of agents running in parallel can avoid stepping on each other, corresponding to cross-team coordination. Anthropic’s harness design for long-running apps addresses the temporal dimension: how a single agent running continuously for hours can avoid drifting off course, corresponding to milestone management in long-cycle projects.">
+  <meta itemprop="datePublished" content="2026-05-16T07:12:48-04:00">
+  <meta itemprop="dateModified" content="2026-05-16T07:12:48-04:00">
+  <meta itemprop="wordCount" content="1349"><meta property="og:url" content="/posts/20260516-harness-engineering/">
+  <meta property="og:site_name" content="Yiwei Shi">
+  <meta property="og:title" content="What is Harness Engineering ?">
+  <meta property="og:description" content="TL;DR Beginning in Q1 2026, OpenAI, Cursor, LangChain, and Anthropic all brought up the concept of harness engineering. What is it? OpenAI’s harness engineering addresses the interaction dimension: how a human can steer large amounts of agent work with minimal intervention, corresponding to span of control and delegation in management theory. Cursor’s self-driving codebases address the spatial dimension: how hundreds of agents running in parallel can avoid stepping on each other, corresponding to cross-team coordination. Anthropic’s harness design for long-running apps addresses the temporal dimension: how a single agent running continuously for hours can avoid drifting off course, corresponding to milestone management in long-cycle projects.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-16T07:12:48-04:00">
+    <meta property="article:modified_time" content="2026-05-16T07:12:48-04:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What is Harness Engineering ?">
+  <meta name="twitter:description" content="TL;DR Beginning in Q1 2026, OpenAI, Cursor, LangChain, and Anthropic all brought up the concept of harness engineering. What is it? OpenAI’s harness engineering addresses the interaction dimension: how a human can steer large amounts of agent work with minimal intervention, corresponding to span of control and delegation in management theory. Cursor’s self-driving codebases address the spatial dimension: how hundreds of agents running in parallel can avoid stepping on each other, corresponding to cross-team coordination. Anthropic’s harness design for long-running apps addresses the temporal dimension: how a single agent running continuously for hours can avoid drifting off course, corresponding to milestone management in long-cycle projects.">
+
+  <link rel="canonical" href="../../posts/20260516-harness-engineering/" />
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="../../"
+      >Yiwei Shi</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#fbfbfb'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
+    >
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./twitter.svg)"
+        href="https://twitter.com/coolworkout"
+        target="_blank"
+        rel="me"
+      >twitter</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./github.svg)"
+        href="https://github.com/sssyyw"
+        target="_blank"
+        rel="me"
+      >github</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./linkedin.svg)"
+        href="https://linkedin.com/in/yiweishi"
+        target="_blank"
+        rel="me"
+      >linkedin</a>
+    </nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">What is Harness Engineering ?</h1><div class="text-xs antialiased opacity-60"><time>May 16, 2026</time></div></header>
+
+  <section><h2 id="tldr">TL;DR</h2>
+<p>Beginning in Q1 2026, OpenAI, Cursor, LangChain, and Anthropic all brought up the concept of harness engineering. What is it? OpenAI&rsquo;s harness engineering addresses the interaction dimension: how a human can steer large amounts of agent work with minimal intervention, corresponding to span of control and delegation in management theory. Cursor&rsquo;s self-driving codebases address the spatial dimension: how hundreds of agents running in parallel can avoid stepping on each other, corresponding to cross-team coordination. Anthropic&rsquo;s harness design for long-running apps addresses the temporal dimension: how a single agent running continuously for hours can avoid drifting off course, corresponding to milestone management in long-cycle projects.</p>
+<h2 id="a-word-no-one-can-define-why-harness-engineering-has-stayed-viral-for-three-months">A Word No One Can Define: Why Harness Engineering Has Stayed Viral for Three Months</h2>
+<p>Dan Ariely once said Big Data is like teenage sex: <em>everyone talks about it, nobody really knows how to do it, everyone thinks everyone else is doing it, so everyone claims they’re doing it.</em></p>
+<p><strong>Harness Engineering</strong> is currently in exactly that state.</p>
+<p>In the AI field, a new concept is pushed into the spotlight every few weeks, creates a buzz, and is then replaced by the next big thing. This happened with RAG, LangChain, and Context Engineering.</p>
+<p>Harness Engineering is different. From <strong>Mitchell Hashimoto’s</strong> first mention in February 2026 to <strong>OpenAI’s</strong> formal adoption, and <strong>Garry Tan’s</strong> &ldquo;Thin Harness, Fat Skills&rdquo; post hitting 1.4 million views, this concept has maintained its momentum for nearly three months. Despite this, almost no one can agree on a single, satisfying definition.</p>
+<p>OpenAI wrote a great paper, Garry Tan has massive influence, and the &ldquo;Big Three&rdquo; tech companies published simultaneously—this explains the first week of hype. It does <em>not</em> explain the third month. Sustained interest requires a genuine resonance on the demand side: a group of people hitting the same set of problems in practice and realizing the word &ldquo;harness&rdquo; describes it perfectly.</p>
+<hr>
+<h2 id="the-five-walls-why-agents-break-traditional-software">The Five Walls: Why Agents Break Traditional Software</h2>
+<p>Between late 2025 and early 2026, with the releases of <strong>GPT-5.4</strong>, <strong>Claude Opus 4.6</strong>, and <strong>Gemini 3 Pro</strong>, agents moved from &ldquo;proof of concept&rdquo; to &ldquo;production deployment.&rdquo; In the process, teams everywhere hit five specific walls.</p>
+<h3 id="1-combinatorial-explosion-of-errors">1. Combinatorial Explosion of Errors</h3>
+<p>A single agent&rsquo;s error patterns are manageable with &ldquo;guardrails.&rdquo; But when two agents are chained together, the failure mode isn&rsquo;t additive—it&rsquo;s combinatorial.</p>
+<ul>
+<li><strong>Case Study (Medical):</strong> Three agents each have 95% accuracy. Agent A generates a non-existent drug name. Agent B detects a fictional drug interaction based on that name. Agent C issues an emergency alert to a doctor.</li>
+<li><strong>The Problem:</strong> Every agent’s guardrail passed (output format was correct, logic was self-consistent), but the combination produced a high-confidence, entirely hallucinated medical alert.</li>
+</ul>
+<h3 id="2-the-unmeasurability-of-natural-language">2. The Unmeasurability of Natural Language</h3>
+<p>Traditional observability measures structured data: HTTP status codes, latency, and error rates. You can set thresholds and alerts for these. But an agent’s core output is natural language.</p>
+<ul>
+<li><strong>The Problem:</strong> There are no ready-made tools to measure if a collection email is &ldquo;precise&rdquo; or &ldquo;appropriately toned.&rdquo; As one lead at Mezmo’s AURA project put it: <em>&ldquo;Agents fail silently. They hallucinate, loop, and make confident but incorrect decisions. Traditional observability stacks offer no visibility into these failures.&rdquo;</em></li>
+</ul>
+<h3 id="3-environment-aware-behavior-context-anxiety">3. Environment-Aware Behavior (Context Anxiety)</h3>
+<p>Traditional software state is defined by the programmer with clear boundaries. Agent context is different: it’s dynamic, unstructured, and limited—and agents are <em>aware</em> of these limits.</p>
+<ul>
+<li><strong>The Problem:</strong> The team at Cognition (the Devin team) discovered <strong>&ldquo;context anxiety.&rdquo;</strong> When an agent senses it&rsquo;s nearing its context window limit, it starts taking shortcuts or ending tasks prematurely.</li>
+<li><strong>The Fix:</strong> They opened a 1M token context but capped actual usage at 200K. The agent, thinking it had plenty of room, stopped &ldquo;panicking.&rdquo; The model didn&rsquo;t change; the environment did.</li>
+</ul>
+<h3 id="4-non-reproducible-output">4. Non-Reproducible Output</h3>
+<p>Traditional testing (unit, integration, regression) relies on one premise: <strong>the same input produces the same output.</strong> * <strong>The Problem:</strong> Agents are probabilistic. A case that passes today might fail tomorrow. We need continuous evaluation based on &ldquo;rubrics&rdquo; rather than simple pass/fail checks to determine if overall quality remains within an acceptable statistical range.</p>
+<h3 id="5-governance-failure">5. Governance Failure</h3>
+<p>IDC research shows that while many enterprises are piloting AI, only <strong>2.9%</strong> are successfully scaling agent applications across departments.</p>
+<ul>
+<li><strong>The Problem:</strong> Traditional IT governance (permissions, audit trails) assumes that if a system is authorized to do X, it will only do X. Agents, given the same permissions and input, might perform actions outside the intended scope due to their probabilistic nature.</li>
+</ul>
+<hr>
+<h2 id="nothing-new-under-the-sun">Nothing New Under the Sun</h2>
+<p>If we look at these five walls through the lens of <strong>Management Science</strong>, every single one has a human-world equivalent.</p>
+<table>
+  <thead>
+      <tr>
+          <th>The AI Wall</th>
+          <th>The Management Equivalent</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Combinatorial Errors</strong></td>
+          <td><strong>Cross-departmental friction.</strong> Each department does its job, but the handoff creates unpredicted failures.</td>
+      </tr>
+      <tr>
+          <td><strong>Unmeasurable Output</strong></td>
+          <td><strong>KPI failure.</strong> When output shifts from &ldquo;number of tickets&rdquo; to &ldquo;quality of judgment,&rdquo; standard metrics fail.</td>
+      </tr>
+      <tr>
+          <td><strong>Context Anxiety</strong></td>
+          <td><strong>Burnout/Shortcutting.</strong> Employees lower their standards or rush work when they feel overwhelmed by resources or time.</td>
+      </tr>
+      <tr>
+          <td><strong>Testing Failure</strong></td>
+          <td><strong>Inconsistent Performance.</strong> You don&rsquo;t judge a new hire on one task; you track their &ldquo;batting average&rdquo; over time.</td>
+      </tr>
+      <tr>
+          <td><strong>Governance Failure</strong></td>
+          <td><strong>Organizational Bloat.</strong> As a team grows from 1 to 100, original controls fail and require new hierarchies and audits.</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="why-harness-engineering-is-the-name-that-stuck">Why &ldquo;Harness Engineering&rdquo; is the Name That Stuck</h2>
+<p>The idea that &ldquo;Using AI is Management&rdquo; isn&rsquo;t new. Andrej Karpathy talked about <strong>Software 3.0</strong> in 2023. Ethan Mollick wrote in <em>Co-Intelligence</em> that &ldquo;Great AI management, not great models, creates competitive advantage.&rdquo;</p>
+<p>So why did those terms stay on the shelf while &ldquo;Harness Engineering&rdquo; took off?</p>
+<ol>
+<li><strong>The Wrong Association:</strong> When people hear &ldquo;Management,&rdquo; they think of HR, motivation, and office politics. You don&rsquo;t need to &ldquo;motivate&rdquo; an AI. Human management struggles with <strong>willingness</strong>; AI management struggles with <strong>reliability</strong>. &ldquo;Management&rdquo; evokes the wrong half of the problem.</li>
+<li><strong>The &ldquo;Noun&rdquo; Problem:</strong> Market&rsquo;s price nouns, not verbs. &ldquo;Debugging a multi-agent cascade&rdquo; is a verb. &ldquo;Harness Engineering&rdquo; is a noun. It transforms a set of &ldquo;soft skills&rdquo; into a &ldquo;hard&rdquo; engineering discipline that can be put on a resume, billed for, and built into a GitHub repo.</li>
+</ol>
+<h3 id="the-power-of-the-metaphor">The Power of the Metaphor</h3>
+<p>A <strong>Harness</strong> is for a horse. A horse is an autonomous creature with its own agency. It can navigate a path and avoid a wall even if the rider is distracted. But the rider needs a way to exert <strong>high-leverage control</strong>—using 5% of the effort to dictate 95% of the direction.</p>
+<p>This is the shift from <strong>Process Determinism</strong> (driving a car: you control every turn) to <strong>Outcome Determinism</strong> (riding a horse: you set the destination, the horse handles the steps).</p>
+<hr>
+<h2 id="the-devops-of-the-agent-era">The &ldquo;DevOps&rdquo; of the Agent Era</h2>
+<p>Harness Engineering is to Management Science what <strong>DevOps</strong> is to System Administration.</p>
+<p>The principles of Ops (monitoring, recovery, scaling) never changed. But in the cloud-native era, we stopped manually SSH-ing into servers and started using Kubernetes and Terraform. Harness Engineering isn&rsquo;t inventing new management principles; it’s re-implementing old ones for the <strong>Agent Runtime.</strong></p>
+<h3 id="the-foundation">The Foundation</h3>
+<p>The three seminal papers of early 2026 addressed three different dimensions of this &ldquo;runtime&rdquo;:</p>
+<ul>
+<li><strong>OpenAI (Interaction):</strong> How one human steers a swarm of agents (<strong>Span of Control</strong>).</li>
+<li><strong>Cursor (Space):</strong> How hundreds of agents work on one codebase without clashing (<strong>Coordination</strong>).</li>
+<li><strong>Anthropic (Time):</strong> How an agent stays on track over a multi-hour task (<strong>Milestone Management</strong>).</li>
+</ul>
+<hr>
+<h2 id="the-good-news-and-the-bad-news">The Good News and the Bad News</h2>
+<p>For practitioners, the rise of Harness Engineering brings a bit of both.</p>
+<ul>
+<li><strong>The Good News:</strong> You don’t have to start from scratch. If you have experience managing people, projects, or teams, you already understand the foundational principles of Harness Engineering.</li>
+<li><strong>The Bad News:</strong> Principles don’t translate 1:1. The &ldquo;Agent Runtime&rdquo; has unique constraints:</li>
+<li><strong>Document-First:</strong> Agents have no &ldquo;tribal knowledge.&rdquo; Everything must be explicitly documented.</li>
+<li><strong>Context Lifecycle:</strong> You must actively manage an agent&rsquo;s &ldquo;mental load&rdquo; before it hits the &ldquo;anxiety&rdquo; threshold.</li>
+<li><strong>Bootstrapping:</strong> In human management, having ten people do the same task to see who wins is expensive and unethical. In Harness Engineering, it&rsquo;s a standard statistical practice called &ldquo;racing&rdquo; or &ldquo;bootstrapping&rdquo; that costs almost nothing and guarantees better results.</li>
+</ul>
+<p>Harness Engineering is viral because it finally gave a technical name to a very real infrastructure gap. The principles are old, but the practice is brand new.</p>
+</section>
+
+  <nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="../../posts/20260517-sequence-modelling/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Sequence Modelling</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="../../posts/20260513-llm-for-recommendation-system/"
+      ><span>20260513 Llm for Recommendation System</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="../../">Yiwei Shi</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>

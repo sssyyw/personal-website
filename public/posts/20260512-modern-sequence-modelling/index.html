@@ -1,0 +1,318 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#fbfbfb"
+  lang="en-us"
+  dir="ltr"
+><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together - Yiwei Shi</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="If you&rsquo;ve spent any time around modern recommendation, search, or ads systems, you&rsquo;ve run into three architectures that keep showing up: two-tower models, DCN v2, and Transformers. They&rsquo;re often discussed as if they&rsquo;re alternatives, but in production they&rsquo;re almost always composed. Each one solves a different problem, and the interesting design work is in how you fit them together.
+This post walks through what each does, where they slot in, and how a typical large-scale retrieval-and-ranking stack actually uses all three." />
+  <meta name="author" content="Yiwei Shi" /><link rel="preload stylesheet" as="style" href="../../main.min.e86ae67e01e2d2055106abf72be7357c950191060e5f159f24e2790fd8237e8c.css" integrity="sha256-6GrmfgHi0gVRBqv3K&#43;c1fJUBkQYOXxWfJOJ5D9gjfow=" />
+
+  
+  <link rel="preload" as="image" href="../../theme.png" />
+
+  
+
+  <link rel="preload" as="image" href="../../twitter.svg" /><link rel="preload" as="image" href="../../github.svg" /><link rel="preload" as="image" href="../../linkedin.svg" />
+
+  <script
+    defer
+    src="../../highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="../../favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="../../apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.161.1">
+  <meta itemprop="name" content="Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together">
+  <meta itemprop="description" content="If you’ve spent any time around modern recommendation, search, or ads systems, you’ve run into three architectures that keep showing up: two-tower models, DCN v2, and Transformers. They’re often discussed as if they’re alternatives, but in production they’re almost always composed. Each one solves a different problem, and the interesting design work is in how you fit them together.
+This post walks through what each does, where they slot in, and how a typical large-scale retrieval-and-ranking stack actually uses all three.">
+  <meta itemprop="datePublished" content="2026-05-12T08:21:39-04:00">
+  <meta itemprop="dateModified" content="2026-05-12T08:21:39-04:00">
+  <meta itemprop="wordCount" content="1019">
+  <meta itemprop="keywords" content="Recommendation System,DCN V2,Transformer"><meta property="og:url" content="/posts/20260512-modern-sequence-modelling/">
+  <meta property="og:site_name" content="Yiwei Shi">
+  <meta property="og:title" content="Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together">
+  <meta property="og:description" content="If you’ve spent any time around modern recommendation, search, or ads systems, you’ve run into three architectures that keep showing up: two-tower models, DCN v2, and Transformers. They’re often discussed as if they’re alternatives, but in production they’re almost always composed. Each one solves a different problem, and the interesting design work is in how you fit them together.
+This post walks through what each does, where they slot in, and how a typical large-scale retrieval-and-ranking stack actually uses all three.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-12T08:21:39-04:00">
+    <meta property="article:modified_time" content="2026-05-12T08:21:39-04:00">
+    <meta property="article:tag" content="Recommendation System">
+    <meta property="article:tag" content="DCN V2">
+    <meta property="article:tag" content="Transformer">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together">
+  <meta name="twitter:description" content="If you’ve spent any time around modern recommendation, search, or ads systems, you’ve run into three architectures that keep showing up: two-tower models, DCN v2, and Transformers. They’re often discussed as if they’re alternatives, but in production they’re almost always composed. Each one solves a different problem, and the interesting design work is in how you fit them together.
+This post walks through what each does, where they slot in, and how a typical large-scale retrieval-and-ranking stack actually uses all three.">
+
+  <link rel="canonical" href="../../posts/20260512-modern-sequence-modelling/" />
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="../../"
+      >Yiwei Shi</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#fbfbfb'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
+    >
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./twitter.svg)"
+        href="https://twitter.com/coolworkout"
+        target="_blank"
+        rel="me"
+      >twitter</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./github.svg)"
+        href="https://github.com/sssyyw"
+        target="_blank"
+        rel="me"
+      >github</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./linkedin.svg)"
+        href="https://linkedin.com/in/yiweishi"
+        target="_blank"
+        rel="me"
+      >linkedin</a>
+    </nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Two-Tower, DCN v2, and Transformers: How Modern Retrieval and Ranking Fit Together</h1><div class="text-xs antialiased opacity-60"><time>May 12, 2026</time></div></header>
+
+  <section><p>If you&rsquo;ve spent any time around modern recommendation, search, or ads systems, you&rsquo;ve run into three architectures that keep showing up: <strong>two-tower models</strong>, <strong>DCN v2</strong>, and <strong>Transformers</strong>. They&rsquo;re often discussed as if they&rsquo;re alternatives, but in production they&rsquo;re almost always <em>composed</em>. Each one solves a different problem, and the interesting design work is in how you fit them together.</p>
+<p>This post walks through what each does, where they slot in, and how a typical large-scale retrieval-and-ranking stack actually uses all three.</p>
+<h2 id="the-two-tower-model-separability-for-scale">The two-tower model: separability for scale</h2>
+<p>Two-tower (also called dual encoder) is fundamentally a <strong>retrieval</strong> architecture. The setup:</p>
+<ul>
+<li>A <strong>user/query tower</strong> encodes user-side features into a vector <code>u</code>.</li>
+<li>An <strong>item tower</strong> encodes item-side features into a vector <code>v</code>.</li>
+<li>Score is a simple dot product: <code>s(u, v) = u · v</code>.</li>
+</ul>
+<p>The whole point is <strong>separability</strong>. Because the two towers never see each other until the final dot product, you can:</p>
+<ol>
+<li>Precompute every item embedding offline.</li>
+<li>Store them in an ANN index (FAISS, ScaNN, OpenSearch).</li>
+<li>At serve time, encode only the user and run a millisecond-latency nearest-neighbor lookup.</li>
+</ol>
+<p>That&rsquo;s what makes two-tower scale to catalogs of millions or billions of items.</p>
+<p>The price you pay: <strong>no cross-feature interaction between user and item until the very end.</strong> A user feature can&rsquo;t attend to an item feature, because then you couldn&rsquo;t precompute item vectors anymore. Two-tower deliberately gives up expressiveness to buy sub-linear retrieval.</p>
+<h2 id="dcn-v2-learning-feature-crosses">DCN v2: learning feature crosses</h2>
+<p>DCN v2 (Deep &amp; Cross Network V2, Google 2020) is the modern successor to Wide &amp; Deep. Where Wide &amp; Deep required humans to hand-pick which feature crosses mattered, DCN v2&rsquo;s <strong>Cross Network</strong> learns them automatically — capturing polynomial feature interactions of bounded degree with a stack of cross layers. A parallel deep MLP handles implicit high-order interactions.</p>
+<p>The v2 improvement over v1 is a <strong>full-matrix cross layer</strong> (rather than the rank-1 vector in v1), with an optional <strong>low-rank / mixture-of-experts</strong> decomposition to control parameter cost in production.</p>
+<p>DCN v2&rsquo;s sweet spot is <strong>tabular sparse features</strong> — the kind of feature soup typical in ads and recsys: categorical IDs, embeddings, counts, contexts. It&rsquo;s parameter-efficient and tends to outperform plain MLPs when explicit feature crosses matter.</p>
+<h2 id="transformers-sequences-and-text">Transformers: sequences and text</h2>
+<p>Transformers slot into this world in two distinct ways.</p>
+<p><strong>Sequence encoder within a tower.</strong> User behavior is often a sequence — last N items clicked, queries issued, sessions browsed. A Transformer encodes that sequence into a single user vector. This is the architecture behind BERT4Rec (bidirectional, masked-item prediction), SASRec (causal, GPT-style), Pinterest&rsquo;s PinnerFormer, Meta&rsquo;s HSTU, and recent industrial-scale retrieval models. The item tower is often lighter — items typically have static attributes rather than sequences.</p>
+<p><strong>Both towers as Transformers (dense text retrieval).</strong> When the features themselves are text, both towers are usually pretrained Transformers. Query → BERT/Sentence-BERT → <code>u</code>; document → same model → <code>v</code>; trained contrastively. This is DPR, E5, BGE, and the embedding models behind most vector-search systems today.</p>
+<p>A clever middle-ground worth knowing about is <strong>ColBERT</strong>, which keeps per-token embeddings and scores via <code>MaxSim</code> over token pairs — late interaction, more expressive than dot product, still indexable with tricks.</p>
+<h2 id="how-they-compose-in-practice">How they compose in practice</h2>
+<p>Here&rsquo;s where it gets interesting. Most large production systems use a <strong>two-stage pipeline</strong>:</p>
+<pre tabindex="0"><code>                       ┌─────────────────────────┐
+                       │   Retrieval (two-tower) │
+                       │   - millions of items   │
+                       │   - ANN lookup → top-K  │
+                       └────────────┬────────────┘
+                                    │
+                                    ▼ (top-K, e.g. K=500)
+                       ┌─────────────────────────┐
+                       │   Ranking (DCN v2)      │
+                       │   - full feature crosses│
+                       │   - re-score K items    │
+                       └─────────────────────────┘
+</code></pre><ul>
+<li><strong>Stage 1 (retrieval)</strong>: Two-tower fetches the top-K candidates cheaply via ANN. Each tower internally can use a Transformer (for sequences/text) and/or DCN v2 (for tabular crosses) — but the towers stay separable so the index works.</li>
+<li><strong>Stage 2 (ranking)</strong>: DCN v2 (or another heavy model) re-scores the K candidates with <strong>full cross-feature interactions between user and item</strong> — the thing two-tower structurally couldn&rsquo;t do. Now you only have 500 items, so you can afford the expressiveness.</li>
+</ul>
+<p>Within a single tower, Transformer and DCN v2 often coexist:</p>
+<pre tabindex="0"><code>sequence features  → Transformer → pooled vector ┐
+                                                  ├─ concat → DCN v2 → u
+tabular features   → embeddings  ─────────────────┘
+</code></pre><p>Transformer handles the sequence; DCN v2 handles crosses among everything else.</p>
+<h2 id="transformer-vs-dcn-v2-side-by-side">Transformer vs. DCN v2, side by side</h2>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Transformer</th>
+          <th>DCN v2</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Best at</td>
+          <td>Sequential/textual features, long context</td>
+          <td>Tabular sparse features, explicit crosses</td>
+      </tr>
+      <tr>
+          <td>Inductive bias</td>
+          <td>Attention over tokens/items</td>
+          <td>Polynomial feature crosses</td>
+      </tr>
+      <tr>
+          <td>Typical input</td>
+          <td>Sequence of IDs or tokens</td>
+          <td>Concatenated feature embeddings</td>
+      </tr>
+  </tbody>
+</table>
+<p>They&rsquo;re not competitors. They&rsquo;re complementary tools with different inductive biases, and large systems use both — often in the same tower.</p>
+<h2 id="practical-details-that-trip-people-up">Practical details that trip people up</h2>
+<p>A few things worth flagging if you&rsquo;re actually building one of these:</p>
+<ul>
+<li><strong>Contrastive loss with in-batch negatives</strong> is the standard training objective for two-tower. Sampled softmax and BPR are common too.</li>
+<li><strong>Asymmetric towers are fine.</strong> The user tower can be a heavy Transformer over long history; the item tower can be a small MLP. They just need to land in the same vector space.</li>
+<li><strong>Pooling matters more than expected.</strong> CLS, mean, attention-pooling, last-token — these give meaningfully different retrieval quality and are worth tuning.</li>
+<li><strong>Item embedding refresh cadence.</strong> If items are Transformer-encoded, you need a pipeline to re-encode and re-index on model updates. Usually nightly batch.</li>
+</ul>
+<h2 id="the-mental-model">The mental model</h2>
+<p>The cleanest way to think about this stack:</p>
+<ul>
+<li><strong>Two-tower</strong> is the structure that makes retrieval scalable. It&rsquo;s a constraint, not a model — &ldquo;no cross-feature interaction until the dot product.&rdquo;</li>
+<li><strong>Transformers</strong> are how you encode sequences and text inside a tower (or as both towers, for pure dense retrieval).</li>
+<li><strong>DCN v2</strong> is how you encode feature crosses — either inside a tower for tabular features, or as the ranker on top of retrieval.</li>
+</ul>
+<p>Any architecture that lets user and item features cross early is more accurate but breaks ANN indexability. Two-tower gives that up for speed; DCN v2 in the ranking stage gives it back where you can afford it. Transformers slot in wherever sequence or text structure needs to be encoded.</p>
+<p>That&rsquo;s the whole pattern. Once you see it, every &ldquo;what&rsquo;s the difference between X and Y&rdquo; question in this space resolves into &ldquo;which slot does it fill?&rdquo;</p>
+</section>
+
+  <footer class="mt-12 flex flex-wrap"><a
+      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
+      href="../../tags/recommendation-system"
+      >recommendation system</a
+    ><a
+      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
+      href="../../tags/dcn-v2"
+      >DCN v2</a
+    ><a
+      class="mb-1.5 rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%] ltr:mr-1.5 rtl:ml-1.5 dark:bg-white/[8%] dark:hover:bg-white/[12%]"
+      href="../../tags/transformer"
+      >transformer</a
+    ></footer><nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="../../posts/20260513-llm-for-recommendation-system/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>20260513 Llm for Recommendation System</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="../../posts/20260511-readtime-olap/"
+      ><span>Modern Real-Time OLAP Systems: ClickHouse is Winning</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="../../">Yiwei Shi</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>

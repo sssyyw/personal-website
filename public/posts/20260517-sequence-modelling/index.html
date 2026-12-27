@@ -1,0 +1,433 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#fbfbfb"
+  lang="en-us"
+  dir="ltr"
+><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Sequence Modelling - Yiwei Shi</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="Sequence Modeling in Industrial Recommendation &amp; Ads Systems
+A synthesis of six engineering blog posts from Uber, Pinterest, and Meta describing how the biggest consumer platforms have moved from hand-crafted aggregate features and DLRMs toward transformer-based sequence modeling for recommendations and ads.
+
+1. Why sequence modeling? The shared motivation
+Every blog post starts from the same diagnosis: classical Deep Learning Recommendation Models (DLRMs) and statistics-based features have hit a ceiling." />
+  <meta name="author" content="Yiwei Shi" /><link rel="preload stylesheet" as="style" href="../../main.min.e86ae67e01e2d2055106abf72be7357c950191060e5f159f24e2790fd8237e8c.css" integrity="sha256-6GrmfgHi0gVRBqv3K&#43;c1fJUBkQYOXxWfJOJ5D9gjfow=" />
+
+  
+  <link rel="preload" as="image" href="../../theme.png" />
+
+  
+
+  <link rel="preload" as="image" href="../../twitter.svg" /><link rel="preload" as="image" href="../../github.svg" /><link rel="preload" as="image" href="../../linkedin.svg" />
+
+  <script
+    defer
+    src="../../highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="../../favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="../../apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.161.1">
+  <meta itemprop="name" content="Sequence Modelling">
+  <meta itemprop="description" content="Sequence Modeling in Industrial Recommendation &amp; Ads Systems A synthesis of six engineering blog posts from Uber, Pinterest, and Meta describing how the biggest consumer platforms have moved from hand-crafted aggregate features and DLRMs toward transformer-based sequence modeling for recommendations and ads.
+1. Why sequence modeling? The shared motivation Every blog post starts from the same diagnosis: classical Deep Learning Recommendation Models (DLRMs) and statistics-based features have hit a ceiling.">
+  <meta itemprop="datePublished" content="2026-05-17T06:51:14-04:00">
+  <meta itemprop="dateModified" content="2026-05-17T06:51:14-04:00">
+  <meta itemprop="wordCount" content="2543"><meta property="og:url" content="/posts/20260517-sequence-modelling/">
+  <meta property="og:site_name" content="Yiwei Shi">
+  <meta property="og:title" content="Sequence Modelling">
+  <meta property="og:description" content="Sequence Modeling in Industrial Recommendation &amp; Ads Systems A synthesis of six engineering blog posts from Uber, Pinterest, and Meta describing how the biggest consumer platforms have moved from hand-crafted aggregate features and DLRMs toward transformer-based sequence modeling for recommendations and ads.
+1. Why sequence modeling? The shared motivation Every blog post starts from the same diagnosis: classical Deep Learning Recommendation Models (DLRMs) and statistics-based features have hit a ceiling.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-05-17T06:51:14-04:00">
+    <meta property="article:modified_time" content="2026-05-17T06:51:14-04:00">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sequence Modelling">
+  <meta name="twitter:description" content="Sequence Modeling in Industrial Recommendation &amp; Ads Systems A synthesis of six engineering blog posts from Uber, Pinterest, and Meta describing how the biggest consumer platforms have moved from hand-crafted aggregate features and DLRMs toward transformer-based sequence modeling for recommendations and ads.
+1. Why sequence modeling? The shared motivation Every blog post starts from the same diagnosis: classical Deep Learning Recommendation Models (DLRMs) and statistics-based features have hit a ceiling.">
+
+  <link rel="canonical" href="../../posts/20260517-sequence-modelling/" />
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="../../"
+      >Yiwei Shi</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#fbfbfb'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
+    >
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./twitter.svg)"
+        href="https://twitter.com/coolworkout"
+        target="_blank"
+        rel="me"
+      >twitter</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./github.svg)"
+        href="https://github.com/sssyyw"
+        target="_blank"
+        rel="me"
+      >github</a>
+      <a
+        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./linkedin.svg)"
+        href="https://linkedin.com/in/yiweishi"
+        target="_blank"
+        rel="me"
+      >linkedin</a>
+    </nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Sequence Modelling</h1><div class="text-xs antialiased opacity-60"><time>May 17, 2026</time></div></header>
+
+  <section><h1 id="sequence-modeling-in-industrial-recommendation--ads-systems">Sequence Modeling in Industrial Recommendation &amp; Ads Systems</h1>
+<p>A synthesis of six engineering blog posts from <strong>Uber</strong>, <strong>Pinterest</strong>, and <strong>Meta</strong> describing how the biggest consumer platforms have moved from hand-crafted aggregate features and DLRMs toward transformer-based sequence modeling for recommendations and ads.</p>
+<hr>
+<h2 id="1-why-sequence-modeling-the-shared-motivation">1. Why sequence modeling? The shared motivation</h2>
+<p>Every blog post starts from the same diagnosis: classical Deep Learning Recommendation Models (DLRMs) and statistics-based features have hit a ceiling.</p>
+<p>The recurring complaints are:</p>
+<ul>
+<li><strong>Loss of temporal order.</strong> Aggregating &ldquo;clicks in the last 30 days&rdquo; into a count or a bag-of-IDs throws away <em>when</em> and <em>in what order</em> things happened. A user who searched &ldquo;running shoes&rdquo; → &ldquo;marathon training plan&rdquo; → &ldquo;energy gels&rdquo; is in a very different state than someone who looked at the same three items in reverse.</li>
+<li><strong>Loss of granularity.</strong> Co-occurrence within a single event (e.g. <em>clicked this product, on this surface, at this hour, after this query</em>) collapses into separate aggregated features.</li>
+<li><strong>Reliance on human intuition.</strong> Tens of thousands of hand-engineered features create overlap, compute waste, and a maintenance burden — and still can&rsquo;t surface non-intuitive interactions.</li>
+<li><strong>Stale features.</strong> Batch-computed signals are 24+ hours behind the user&rsquo;s actual session, useless for cold-start or rapidly-shifting intent.</li>
+</ul>
+<p>Meta frames this as a &ldquo;paradigm shift&rdquo;: move from <strong>human-engineered sparse features → event-based learning directly from sequences of user events</strong>. Uber, Pinterest, and Meta converge on the same answer despite different product surfaces (food, pins, ads).</p>
+<hr>
+<h2 id="2-the-common-architectural-recipe">2. The common architectural recipe</h2>
+<p>Across all six posts, you can see a shared template emerge:</p>
+<p><strong>User behavior → event tokens → transformer encoder → user embedding → matched against candidate item/ad.</strong></p>
+<p>The pieces, with the variations each company introduces:</p>
+<h3 id="21-event-representation">2.1 Event representation</h3>
+<p>Each user action becomes a &ldquo;token&rdquo; — analogous to a word in an LLM, but with a much larger and more heterogeneous vocabulary.</p>
+<ul>
+<li><strong>Uber Eats homefeed:</strong> chronological log of clicks and orders, each with store ID, cuisine, time-of-day.</li>
+<li><strong>Uber Ads:</strong> store UUID, cuisine type, local hour, local day-of-week, engagement type (click / add-to-cart / order). Categorical IDs go through <strong>multi-hash embeddings</strong> — multiple independent hash functions map high-cardinality IDs into smaller embedding spaces, then combine. This is the key trick for scaling embeddings without keeping a parameter per unique ID.</li>
+<li><strong>Pinterest:</strong> offsite conversion events (checkout, add-to-cart, signup) for the conversion CG; engagement events for the broader retrieval models.</li>
+<li><strong>Meta:</strong> generalizes this into <strong>Event-Based Features (EBFs)</strong>, formalized along three dimensions:
+<ol>
+<li><em>Event stream</em> (which behavior — ads engaged, pages liked, etc.),</li>
+<li><em>Sequence length</em> (how far back to look, tuned per stream),</li>
+<li><em>Event information</em> (attributes + timestamp encoding).</li>
+</ol>
+</li>
+</ul>
+<p>Meta is explicit that EBFs <em>replace</em> legacy sparse features as the main input — not augment them.</p>
+<h3 id="22-target-aware-attention">2.2 Target-aware attention</h3>
+<p>A critical design choice nearly every team makes: don&rsquo;t encode the user sequence in isolation. <strong>Append the candidate item (the thing you&rsquo;re scoring) as a query token</strong> so the transformer can compute attention between the candidate and each past event.</p>
+<ul>
+<li>Uber Eats explicitly cites <strong>DIN</strong> and <strong>BST</strong> as inspiration: the target store is appended to the sequence before self-attention.</li>
+<li>Uber Ads uses the candidate ad as the <strong>query</strong> into a target-aware transformer encoder.</li>
+<li>Pinterest uses the same idea via the two-tower setup, with the candidate item or advertiser scored against a sequence-derived user embedding.</li>
+</ul>
+<p>The pattern matters because it forces the model to ask &ldquo;which parts of this user&rsquo;s history are relevant <em>to this specific candidate</em>?&rdquo; rather than collapsing history into one generic vector.</p>
+<h3 id="23-scaling-attention-to-long-sequences">2.3 Scaling attention to long sequences</h3>
+<p>Self-attention is O(N²), which is fine for chat messages but punishing when N is hundreds or thousands of user events. Each company has a different optimization:</p>
+<ul>
+<li><strong>Uber Ads → Multi-Head Latent Attention (MLA).</strong> Borrowed from the DeepSeek paper. Instead of every event attending to every other event, a fixed set of <em>L</em> learnable latent tokens act as bottleneck intermediaries. Attention runs in two stages: tokens → latents (compress), then latents → tokens (broadcast). Drops complexity from O(N²) to O(N×L) where L ≪ N. The latent bottleneck also forces the model to distill dominant signals (cuisines, recency, frequency) into compact representations.</li>
+<li><strong>Meta → Multi-headed attention pooling.</strong> Self-attention complexity goes from O(N×N) to O(M×N), where M is a tunable number of output embeddings keyed by the ad being ranked.</li>
+<li><strong>Meta → Jagged tensors + Jagged Flash Attention.</strong> Different users have different sequence lengths. Padding everything to the max is wasteful. Meta built native PyTorch jagged tensor support, kernel-level GPU optimizations, and a Jagged Flash Attention module so they can run Flash Attention over variable-length sequences without padding overhead.</li>
+</ul>
+<h3 id="24-two-tower-vs-transformer-trunk">2.4 Two-tower vs. transformer-trunk</h3>
+<p>There are two camps:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Approach</th>
+          <th>Used by</th>
+          <th>Tradeoff</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Two-tower</strong> (user tower + item tower, dot product matching)</td>
+          <td>Pinterest (all three posts), Uber Eats early hybrid</td>
+          <td>Cheap retrieval via ANN; no user-item cross features at this stage</td>
+      </tr>
+      <tr>
+          <td><strong>Transformer-as-trunk</strong> (everything funnels through the transformer)</td>
+          <td>Uber Eats GenRec, Meta</td>
+          <td>More expressive; supports listwise scoring and target-aware cross features</td>
+      </tr>
+  </tbody>
+</table>
+<p>Uber Eats explicitly describes the migration arc: started with <strong>DLRM/DCNv2 + transformer encoder as parallel paths</strong>, then unified into a <strong>transformer-centered architecture</strong> where traditional features become just more tokens fed into the transformer.</p>
+<hr>
+<h2 id="3-beyond-the-basic-recipe--company-specific-innovations">3. Beyond the basic recipe — company-specific innovations</h2>
+<h3 id="31-uber-eats-from-pointwise-to-listwise-genrec">3.1 Uber Eats: from pointwise to listwise (GenRec)</h3>
+<p>The most ambitious architectural shift in the set. Traditional ranking is <strong>pointwise</strong>: one forward pass per (user, store) pair. Uber Eats moved to <strong>listwise parallelism</strong> — the model takes an array of candidate stores in the same session as input and generates scores for the entire list in a single forward pass.</p>
+<p>Why this matters: complexity per store drops to roughly <strong>1/T</strong> of the original (T = number of target stores). Training and serving both get dramatically cheaper, which is what makes scaling the model size feasible.</p>
+<p>This is a step toward fully <strong>Generative Recommender (GenRec)</strong> architectures — the model isn&rsquo;t just classifying each (user, item) pair, it&rsquo;s generating a ranked sequence.</p>
+<h3 id="32-uber-ads-hetero-mmoe-heterogeneous-experts">3.2 Uber Ads: Hetero-MMoE (heterogeneous experts)</h3>
+<p>Sequence modeling solved the <em>input</em> side. The <em>output</em> side — multi-task learning across pCTR, pCTO, etc. — got the <strong>Hetero-MMoE</strong> treatment. Traditional MMoE uses MLP experts in a multi-gate mixture; Uber found MLPs alone can&rsquo;t capture rich enough feature interactions. So they mixed expert types:</p>
+<ul>
+<li><strong>MLP experts</strong> — implicit, deep feature interactions</li>
+<li><strong>DCN experts</strong> (Deep &amp; Cross Network) — explicit low-to-mid-order feature crosses</li>
+<li><strong>CIN experts</strong> (Compressed Interaction Network from xDeepFM, in a 2D variant) — explicit high-order vector-wise crosses</li>
+</ul>
+<p>Result: +0.93% AUC on pCTR, +0.66% AUC on pCTO. Interestingly inspired by a 2025 paper on Heterogeneous Mixture of Experts for Multi-Task Learning.</p>
+<h3 id="33-meta-scaling-laws-for-sequence-learning">3.3 Meta: scaling laws for sequence learning</h3>
+<p>Meta&rsquo;s contribution is less about a single architectural trick and more about treating sequence modeling as a <em>first-class infrastructure problem</em>. They redesigned everything — data storage, feature input formats, model architecture, serving optimization — around event sequences. They explicitly draw the analogy to language modeling: EBFs are tokens, but with a vocabulary &ldquo;many orders of magnitude larger than a natural language.&rdquo;</p>
+<p>Their scaling agenda is bold:</p>
+<ul>
+<li><strong>100× longer sequences</strong> is on the roadmap.</li>
+<li>Investigating <strong>linear attention and state space models</strong> (Mamba-style) for sequences too long for quadratic attention.</li>
+<li><strong>KV cache optimization</strong> borrowed straight from LLM serving.</li>
+<li><strong>Multimodal enrichment</strong> of event sequences using customized vector quantization on content embeddings.</li>
+</ul>
+<p>The reported impact: 2–4% more conversions on select segments after launch.</p>
+<h3 id="34-pinterest-handling-sparsity-noise-and-contextual-signals">3.4 Pinterest: handling sparsity, noise, and contextual signals</h3>
+<p>Pinterest&rsquo;s three posts are essentially one continuous story about ads candidate generation:</p>
+<ol>
+<li>
+<p><strong>Behavioral sequence modeling (Jan 2026).</strong> Transformer-based two-tower model trained on offsite conversion sequences. Built for Next-Advertiser prediction first, then extended to item-level prediction. Sequence length capped at 100 — they tried 1024 and found recall gains diminished after 100, and longer sequences risked introducing stale noise from sparse conversion history.</p>
+</li>
+<li>
+<p><strong>Shopping conversion CG (Apr 2026).</strong> Conversion data is <em>sparse, noisy, and delayed</em> (advertisers report offsite events). Solutions:</p>
+<ul>
+<li><strong>Multi-surface model</strong> (Homefeed, Related Pins, Search) to avoid fragmenting the sparse labels.</li>
+<li><strong>Dual positive signals</strong>: supplement conversions with clicks, but use a <strong>log-based re-weighting</strong> of clicks based on click duration to suppress noisy short-dwell clicks.</li>
+<li><strong>Harder negatives</strong>: ad impressions with no engagement, not just in-batch negatives.</li>
+<li><strong>Parallel DCN v2 + MLP</strong> architecture (instead of stacked) — both branches see the original input, eliminating the information bottleneck. +11% recall@1000.</li>
+<li><strong>Unified multi-task head</strong> (instead of separate conversion and engagement heads) so serving embeddings benefit from joint optimization.</li>
+<li><strong>Advertiser-level loss</strong> as an auxiliary objective because Pin-level conversion data is high-variance.</li>
+</ul>
+</li>
+<li>
+<p><strong>Contextual sequential model (May 2026).</strong> The earlier model encoded users <em>offline</em> — no knowledge of what they were currently browsing. On Related Pins, that meant &lt;1% of impressions were attributed to the sequential CG. Fix:</p>
+<ul>
+<li>Add a <strong>context layer</strong> to the query tower that ingests features from the <em>subject Pin</em> the user is currently viewing.</li>
+<li>Train with <strong>synthetic augmented context</strong> — inject pseudo-context derived from the positive label during training (real online context isn&rsquo;t available offline). High dropout on the context layer prevents over-reliance.</li>
+<li><strong>Hybrid inference</strong>: transformer encoder runs offline (daily refresh), context layer + final MLP runs online at request time using the cached offline embedding + real-time context.</li>
+<li>Result: 3×–10× Recall@K improvement, ~275–300% lift in median candidate relevance, ~0.7% ROAS lift overall (1.4% in top markets).</li>
+</ul>
+</li>
+</ol>
+<p>The Pinterest story is the clearest example of an evolution: sequence model → conversion-specific tuning → real-time context. Each post explicitly builds on the last.</p>
+<hr>
+<h2 id="4-infrastructure--serving--what-the-engineering-teams-actually-had-to-build">4. Infrastructure &amp; serving — what the engineering teams actually had to build</h2>
+<p>This is the part that gets glossed over in academic papers but is the bulk of the work. Themes:</p>
+<h3 id="41-near-real-time-features">4.1 Near-real-time features</h3>
+<p>The shift from batch to streaming features is universal:</p>
+<ul>
+<li><strong>Uber&rsquo;s Next Personalization Platform</strong> maintains <strong>UserContext</strong>: a near-real-time, cross-line-of-business, event-sourced history of user actions. Features are computed by pure-Java <code>FeatureExtractors</code> invoked by the online Feature Store at inference time. The exact same <code>FeatureExtractor</code> code is invoked by an Apache Spark job over historical <code>UserContext</code> snapshots to generate training data — eliminating training-serving skew. Data lag went from days to seconds.</li>
+<li><strong>Pinterest&rsquo;s hybrid inference</strong> splits the user tower between offline (sequence encoder, refreshed daily) and online (context layer + MLP head, computed per request).</li>
+</ul>
+<h3 id="42-training-serving-parity">4.2 Training-serving parity</h3>
+<p>A recurring engineering theme: ensure the features your model sees at training time <em>exactly</em> match what it sees at serving time. Uber does this by running the same Java <code>FeatureExtractor</code> code in both paths, plus continuous monitoring via sampled feature logging. Pinterest&rsquo;s hybrid serving design is similarly motivated.</p>
+<h3 id="43-gpu-efficiency">4.3 GPU efficiency</h3>
+<ul>
+<li><strong>Uber Eats</strong> migrated from Keras/TensorFlow to PyTorch v2; introduced <strong>multi-hash embeddings</strong> and <strong>BF16 mixed-precision training</strong>. Moved ONNX→TensorRT conversion offline to eliminate 10–60s cold-start delays. Introduced <strong>CPU/GPU disaggregation</strong> — CPU nodes handle feature preprocessing, GPU nodes do only model inference. Double-digit throughput improvement per node.</li>
+<li><strong>Meta</strong> built <strong>jagged tensor support</strong> end-to-end (PyTorch, custom GPU kernels, Jagged Flash Attention) so variable-length sequences don&rsquo;t waste compute on padding.</li>
+</ul>
+<h3 id="44-embedding-scalability">4.4 Embedding scalability</h3>
+<p>The catalog is huge — Pinterest has 1B+ items, Uber has millions of merchants and dish variations. Standard embedding tables (one vector per ID) don&rsquo;t scale. Two approaches appear:</p>
+<ul>
+<li><strong>Multi-hash embeddings</strong> (Uber): multiple hash functions map IDs into small embedding tables, embeddings are combined.</li>
+<li><strong>Drop high-cardinality features</strong> (Pinterest item model): only keep coarse-grained IDs like advertiser ID, push through a hash embedding layer. Forces the model to learn higher-level affinities rather than memorizing individual items.</li>
+</ul>
+<hr>
+<h2 id="5-loss-functions--training-tricks-worth-noting">5. Loss functions &amp; training tricks worth noting</h2>
+<ul>
+<li><strong>Sampled softmax with log-Q correction</strong> (Pinterest): standard for two-tower retrieval. Pinterest found they had to <strong>carefully tune the log-Q weights for positives and negatives separately</strong> to avoid the model collapsing onto a few popular advertisers.</li>
+<li><strong>Diversity metric as a tuning signal</strong> (Pinterest): &ldquo;fraction of random indices covered by 90% of top retrieved results&rdquo; — used alongside recall to balance personalization vs. popularity.</li>
+<li><strong>All-Action Loss vs. Dense-All-Action Loss</strong> (Pinterest): Pinterest found All-Action Loss worked better than the Dense variant from the PinnerFormer paper for offsite conversion data, because event ordering matters more when conversions are sparse.</li>
+<li><strong>Click duration re-weighting</strong> (Pinterest): log-based weight <code>w</code> on clicks based on dwell time, capped by tunable <code>t_max</code>, to dampen the noise of accidental short clicks when using clicks as auxiliary positives for conversion prediction.</li>
+</ul>
+<hr>
+<h2 id="6-the-common-roadmap-forward">6. The common roadmap forward</h2>
+<p>Striking how aligned the &ldquo;next steps&rdquo; sections are across all six posts:</p>
+<ol>
+<li><strong>Longer sequences / lifetime histories</strong> — everyone wants to model months or years of behavior, not weeks. Meta talks about 100× longer. Uber talks about &ldquo;account life sequence learning.&rdquo;</li>
+<li><strong>Real-time sequence updates</strong> — Pinterest, Uber Ads, and Meta all want the user representation refreshed <em>per event</em>, not per day.</li>
+<li><strong>Multimodal enrichment</strong> — text, image, semantic embeddings as part of each event token.</li>
+<li><strong>Cross-domain / cross-surface learning</strong> — combining onsite + offsite, organic + ads, search + browse sequences.</li>
+<li><strong>Generative ranking</strong> — moving from pointwise scoring to listwise / generative output, with Uber Eats furthest along this path.</li>
+<li><strong>Advanced fusion</strong> of context and sequence — Pinterest specifically calls out moving from concatenation to <strong>cross-attention fusion</strong> where context is the query and the encoded sequence is key/value.</li>
+</ol>
+<hr>
+<h2 id="7-tldr--the-architectural-pattern-in-one-paragraph">7. TL;DR — the architectural pattern in one paragraph</h2>
+<p>User actions are treated as tokens in a sequence — like words in a language model — each event carrying ID, category, timestamp, and contextual attributes. A transformer encoder (often with target-aware attention so the candidate item participates as a query) digests this sequence into a user representation. Efficiency tricks like multi-hash embeddings, latent-attention bottlenecks, jagged tensors, and CPU/GPU disaggregation make it production-feasible. Two-tower variants enable cheap ANN retrieval, while transformer-trunk variants enable listwise and generative ranking. Real-time features cut training-serving skew and serve the freshest possible user state at inference time. The destination, across all three companies, is the same: a unified, scalable, intent-aware sequence model that subsumes the patchwork of hand-engineered features that came before.</p>
+<hr>
+<h2 id="references">References</h2>
+<p><strong>Uber</strong></p>
+<ol>
+<li>
+<p>Chen, Y., Chen, P., Patel, N., Suresh, S., &amp; Ling, B. (2026, April 16). <em>Next-Gen Restaurant Recommendation with Generative Modeling and Real-Time Features</em>. Uber Engineering Blog. <a href="https://www.uber.com/ca/en/blog/next-gen-restaurant-recommendation/">https://www.uber.com/ca/en/blog/next-gen-restaurant-recommendation/</a></p>
+</li>
+<li>
+<p>Estrada, D., &amp; Lin, L. (2026, March 10). <em>Transforming Ads Personalization with Sequential Modeling and Hetero-MMoE at Uber</em>. Uber Engineering Blog. <a href="https://www.uber.com/ca/en/blog/transforming-ads-personalization/">https://www.uber.com/ca/en/blog/transforming-ads-personalization/</a></p>
+</li>
+</ol>
+<p><strong>Pinterest</strong></p>
+<ol start="3">
+<li>
+<p>Huang, R., Liu, Y., Guo, Z., Mao, A., &amp; Ge, S. (2026, April). <em>From Clicks to Conversions: Architecting Shopping Conversion Candidate Generation at Pinterest</em>. Pinterest Engineering Blog. <a href="https://medium.com/pinterest-engineering/from-clicks-to-conversions-architecting-shopping-conversion-candidate-generation-at-pinterest-04cae5e1455b">https://medium.com/pinterest-engineering/from-clicks-to-conversions-architecting-shopping-conversion-candidate-generation-at-pinterest-04cae5e1455b</a></p>
+</li>
+<li>
+<p>Xin, H., Manoharan, L., Jayasurya, K., Guo, Z., &amp; Liviniuk, A. (2026, May 8). <em>Enhancing Ad Relevance: Integrating Real-Time Context into Sequential Recommender Models</em>. Pinterest Engineering Blog. <a href="https://medium.com/pinterest-engineering/enhancing-ad-relevance-integrating-real-time-context-into-sequential-recommender-models-bc3a2f9b682e">https://medium.com/pinterest-engineering/enhancing-ad-relevance-integrating-real-time-context-into-sequential-recommender-models-bc3a2f9b682e</a></p>
+</li>
+<li>
+<p>Manoharan, L., Jayasurya, K., Guo, Z., Xin, J., &amp; Liviniuk, A. (2026, January 28). <em>Ads Candidate Generation using Behavioral Sequence Modeling</em>. Pinterest Engineering Blog. <a href="https://medium.com/pinterest-engineering/ads-candidate-generation-using-behavioral-sequence-modeling-f9077ee1325d">https://medium.com/pinterest-engineering/ads-candidate-generation-using-behavioral-sequence-modeling-f9077ee1325d</a></p>
+</li>
+</ol>
+<p><strong>Meta</strong></p>
+<ol start="6">
+<li>Reddy, S., Beg, H., Overwijk, A., &amp; O&rsquo;Byrne, S. (2024, November 19). <em>Sequence learning: A paradigm shift for personalized ads recommendations</em>. Engineering at Meta. <a href="https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/">https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/</a></li>
+</ol>
+<p><strong>Cited foundational papers</strong></p>
+<ol start="7">
+<li>
+<p>Wang, R., et al. (2021). <em>DCN V2: Improved Deep &amp; Cross Network and Practical Lessons for Web-scale Learning to Rank Systems</em>. WWW &lsquo;21. <a href="https://arxiv.org/pdf/2008.13535">https://arxiv.org/pdf/2008.13535</a></p>
+</li>
+<li>
+<p>Hamilton, W. L., et al. (2017). <em>Inductive Representation Learning on Large Graphs</em> (GraphSAGE). NIPS. <a href="https://arxiv.org/pdf/1706.02216">https://arxiv.org/pdf/1706.02216</a></p>
+</li>
+<li>
+<p>DeepSeek-AI. (2024). <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</em> (Multi-Head Latent Attention). <a href="https://arxiv.org/pdf/2405.04434">https://arxiv.org/pdf/2405.04434</a></p>
+</li>
+<li>
+<p><em>Heterogeneous Mixture of Experts for Multi-Task Learning</em> (2025). <a href="https://arxiv.org/pdf/2505.17925">https://arxiv.org/pdf/2505.17925</a></p>
+</li>
+<li>
+<p>Pancha, N., et al. (2022). <em>PinnerFormer: Sequence Modeling for User Representation at Pinterest</em>. <a href="https://arxiv.org/abs/2205.04507">https://arxiv.org/abs/2205.04507</a></p>
+</li>
+<li>
+<p>Zhou, G., et al. (2018). <em>Deep Interest Network for Click-Through Rate Prediction</em> (DIN). KDD.</p>
+</li>
+<li>
+<p>Chen, Q., et al. (2019). <em>Behavior Sequence Transformer for E-commerce Recommendation in Alibaba</em> (BST).</p>
+</li>
+<li>
+<p><em>Jagged Flash Attention</em>. (2024). ACM. <a href="https://dl.acm.org/doi/10.1145/3640457.3688040">https://dl.acm.org/doi/10.1145/3640457.3688040</a></p>
+</li>
+</ol>
+</section>
+
+  <nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="../../posts/20260612-skills/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>20260612 Skills</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="../../posts/20260516-harness-engineering/"
+      ><span>What is Harness Engineering ?</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="../../">Yiwei Shi</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>
