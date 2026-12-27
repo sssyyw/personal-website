@@ -2,26 +2,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>//localhost:1313/posts/</loc>
-    <lastmod>2026-05-10T11:36:30-04:00</lastmod>
+    <loc>/posts/20260622-agent-building-framework/</loc>
+    <lastmod>2026-06-20T11:47:20-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/posts/20260511-what-is-fde/</loc>
-    <lastmod>2026-05-10T11:36:30-04:00</lastmod>
+    <loc>/posts/</loc>
+    <lastmod>2026-06-20T11:47:20-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/</loc>
-    <lastmod>2026-05-10T11:36:30-04:00</lastmod>
+    <loc>/</loc>
+    <lastmod>2026-06-20T11:47:20-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/posts/20260510-python/</loc>
+    <loc>/posts/20260621-build-agent-eval-system/</loc>
+    <lastmod>2026-06-20T11:46:47-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260620-the-future-of-ai-agent-in-summer-2026/</loc>
+    <lastmod>2026-06-20T11:46:15-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260617-where-is-saas-going-in-2-years/</loc>
+    <lastmod>2026-06-14T10:54:01-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260616-on-netflix/</loc>
+    <lastmod>2026-06-14T10:30:18-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260615-software-engineer-in-summer-2026/</loc>
+    <lastmod>2026-06-14T09:50:41-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260614-attention-economy/</loc>
+    <lastmod>2026-06-14T09:50:10-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260613-agent-evaluation/</loc>
+    <lastmod>2026-06-14T09:49:37-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260612-skills/</loc>
+    <lastmod>2026-06-14T09:49:22-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260517-sequence-modelling/</loc>
+    <lastmod>2026-05-17T06:51:14-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260516-harness-engineering/</loc>
+    <lastmod>2026-05-16T07:12:48-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260513-llm-for-recommendation-system/</loc>
+    <lastmod>2026-05-12T08:28:17-04:00</lastmod>
+  </url><url>
+    <loc>/tags/dcn-v2/</loc>
+    <lastmod>2026-05-12T08:21:39-04:00</lastmod>
+  </url><url>
+    <loc>/tags/recommendation-system/</loc>
+    <lastmod>2026-05-12T08:21:39-04:00</lastmod>
+  </url><url>
+    <loc>/tags/</loc>
+    <lastmod>2026-05-12T08:21:39-04:00</lastmod>
+  </url><url>
+    <loc>/tags/transformer/</loc>
+    <lastmod>2026-05-12T08:21:39-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260512-modern-sequence-modelling/</loc>
+    <lastmod>2026-05-12T08:21:39-04:00</lastmod>
+  </url><url>
+    <loc>/tags/database/</loc>
+    <lastmod>2026-05-11T22:52:17-04:00</lastmod>
+  </url><url>
+    <loc>/tags/distributed-systems/</loc>
+    <lastmod>2026-05-11T22:52:17-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260511-readtime-olap/</loc>
+    <lastmod>2026-05-11T22:52:17-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260510-python/</loc>
     <lastmod>2026-05-10T10:21:53-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/posts/20260509-multi-turn-llm-workflow/</loc>
+    <loc>/tags/agentic-ai/</loc>
     <lastmod>2026-05-09T01:20:40-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/posts/20260508-memory/</loc>
+    <loc>/posts/20260509-multi-turn-llm-workflow/</loc>
+    <lastmod>2026-05-09T01:20:40-04:00</lastmod>
+  </url><url>
+    <loc>/tags/llm/</loc>
+    <lastmod>2026-05-09T01:20:40-04:00</lastmod>
+  </url><url>
+    <loc>/tags/ai/</loc>
     <lastmod>2026-05-08T11:58:50-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/categories/</loc>
+    <loc>/tags/investment/</loc>
+    <lastmod>2026-05-08T11:58:50-04:00</lastmod>
   </url><url>
-    <loc>//localhost:1313/tags/</loc>
+    <loc>/tags/semiconductors/</loc>
+    <lastmod>2026-05-08T11:58:50-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260508-memory/</loc>
+    <lastmod>2026-05-08T11:58:50-04:00</lastmod>
+  </url><url>
+    <loc>/tags/job/</loc>
+    <lastmod>2026-05-07T11:36:30-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260507-what-is-fde/</loc>
+    <lastmod>2026-05-07T11:36:30-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260506-ai-coding-compound/</loc>
+    <lastmod>2026-05-06T11:44:57-04:00</lastmod>
+  </url><url>
+    <loc>/posts/20260505-basic-machine-numbers/</loc>
+    <lastmod>2026-05-05T22:52:48-04:00</lastmod>
+  </url><url>
+    <loc>/tags/system/</loc>
+    <lastmod>2026-05-05T22:52:48-04:00</lastmod>
+  </url><url>
+    <loc>/categories/</loc>
   </url>
 </urlset>
